@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lodestar: Free AFK Journey Automation for PC (Auto Battle)</title>
-<meta name="description" content="Free AFK Journey automation tool for Windows and Steam. Runs auto battle for AFK stages, Phantimal Challenge and Legend Trials, and tries recommended Records teams.">
+<meta name="description" content="Free AFK Journey automation tool for Windows and Steam. Runs auto battle for AFK stages, Phantimal Challenge and Legend Trials, tries recommended Records teams and builds new teams from your heroes.">
 <link rel="canonical" href="https://imcrowns.github.io/lodestar-releases/">
+<link rel="icon" type="image/png" href="images/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lodestar: Free AFK Journey Automation Tool for PC">
-<meta property="og:description" content="A free Windows automation helper for AFK Journey on Steam: auto battle, Phantimal Challenge, Legend Trials, Records teams and a team builder.">
+<meta property="og:description" content="A free Windows helper for AFK Journey on Steam: auto battle, Phantimal Challenge, Legend Trials, Records teams and new teams built from your heroes.">
 <meta property="og:url" content="https://imcrowns.github.io/lodestar-releases/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://imcrowns.github.io/lodestar-releases/images/run.png">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,64 +24,184 @@
   "operatingSystem": "Windows 10, Windows 11",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
   "downloadUrl": "https://github.com/ImCrowns/lodestar-releases/releases/latest",
+  "screenshot": "https://imcrowns.github.io/lodestar-releases/images/run.png",
   "url": "https://imcrowns.github.io/lodestar-releases/"
 }
 </script>
 <style>
-:root { --ink: #1d2433; --muted: #5b6475; --line: #e3ddd2; --page: #f7f3ec; --card: #fffdf9; --gold: #b9832f; --navy: #1f2d4d; }
+:root { --page: #16141a; --band: #1d1b21; --card: #232127; --line: #36323b; --ink: #f1ebe1; --muted: #aba395; --gold: #e3a646; --gold-deep: #b97f2a; --green: #3d8a4d; --green-deep: #2c6b3a; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--page); }
-main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
-h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 12px; color: var(--navy); }
-h2 { font-size: 1.3rem; margin: 40px 0 12px; color: var(--navy); }
-p { margin: 0 0 14px; }
-.lead { font-size: 1.15rem; color: var(--muted); }
-.download { display: inline-block; margin: 18px 0 6px; padding: 13px 26px; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
-.download:hover { background: #2b3d66; }
-.small { font-size: .9rem; color: var(--muted); }
-ul.features { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-ul.features li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-ul.features b { color: var(--navy); }
-ol li { margin-bottom: 6px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--page); }
 a { color: var(--gold); }
-footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; letter-spacing: .2px; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.08; margin: 0 0 18px; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin: 0 0 14px; }
+h3 { font-size: 1.3rem; margin: 0 0 8px; }
+.first { color: var(--green); }
+nav { position: sticky; top: 0; z-index: 5; background: rgba(22, 20, 26, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: italic 700 1.3rem Georgia, serif; }
+.brand img { width: 34px; height: 34px; }
+nav .links { display: flex; gap: 22px; margin-left: auto; }
+nav .links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+nav .links a:hover { color: var(--ink); }
+.button { display: inline-block; padding: 12px 26px; border-radius: 12px; background: linear-gradient(180deg, var(--green), var(--green-deep)); color: #fff; font: italic 700 1.1rem Georgia, serif; text-decoration: none; box-shadow: 0 6px 18px rgba(30, 90, 45, .35); border: 1px solid #4fa060; }
+.button:hover { filter: brightness(1.08); }
+.button.ghost { background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--ink); }
+nav .button { padding: 8px 18px; font-size: 1rem; }
+.hero { padding: 72px 0 40px; background: radial-gradient(1100px 420px at 70% -10%, rgba(227, 166, 70, .16), transparent 70%); }
+.hero .grid { display: grid; grid-template-columns: 1fr; gap: 42px; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 0 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.facts { margin-top: 16px; font-size: .92rem; color: var(--muted); }
+.shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 0 6px rgba(227, 166, 70, .08); background: var(--card); }
+section { padding: 64px 0; }
+section.band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.intro { max-width: 680px; color: var(--muted); margin: 0 0 36px; }
+.row { display: grid; grid-template-columns: 1fr; gap: 30px; align-items: center; margin-bottom: 64px; }
+.row:last-child { margin-bottom: 0; }
+.row p { color: var(--muted); margin: 0 0 12px; }
+.row ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.row li { margin-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.card p { margin: 0; color: var(--muted); font-size: .97rem; }
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.steps .card { position: relative; padding-top: 52px; }
+.steps .card::before { counter-increment: step; content: counter(step); position: absolute; top: 16px; left: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #1a1408; font: 700 .95rem "Segoe UI", sans-serif; display: grid; place-items: center; }
+.looks { display: grid; grid-template-columns: 1fr; gap: 18px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 10px 0 0; color: var(--muted); }
+code { background: #2c2930; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .hero .grid { grid-template-columns: 0.9fr 1.3fr; align-items: center; }
+  .row { grid-template-columns: 1fr 1.35fr; gap: 48px; }
+  .row.flip > :first-child { order: 2; }
+  .row.flip { grid-template-columns: 1.35fr 1fr; }
+  .looks { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) { nav .links { display: none; } }
 </style>
 </head>
 <body>
-<main>
-<h1>Lodestar: free AFK Journey automation for PC</h1>
-<p class="lead">Lodestar is a free Windows automation tool for AFK Journey PC on Steam. It handles AFK Journey auto battle across Regular AFK stages, the Phantimal Challenge and the Legend Trials. When a stage is too hard, it tries the recommended Records teams until one wins.</p>
-<a class="download" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download Lodestar for Windows</a>
-<p class="small">Free · Windows 10 and 11 (64-bit) · Steam version of AFK Journey · Updates itself</p>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/logo.png" alt="">Lodestar</a>
+    <div class="links"><a href="#features">Features</a><a href="#start">Get started</a><a href="#questions">Questions</a></div>
+    <a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download</a>
+  </div>
+</nav>
 
-<h2>What this AFK Journey automation tool does</h2>
-<ul class="features">
-<li><b>Auto battles every mode.</b> Runs Regular AFK stages, Phantimal Challenge and every open Legend Trial tower (Light, Nature, Eternity, Will) in the order you pick.</li>
-<li><b>Tries Records teams.</b> When the game's Auto Battle loses, Lodestar copies the 10 recommended teams from Records and tries them one by one, with Extreme-rated teams last.</li>
-<li><b>Starts from any screen.</b> It reads the screen and finds its way to the mode you want.</li>
-<li><b>Runs behind other windows.</b> Turn on Work behind other windows to keep using your PC while the game runs in the background.</li>
-<li><b>Repeats, rests and schedules.</b> Run round after round, rest between rounds, or start on a schedule.</li>
-<li><b>Team builder.</b> Fits guide and creator teams to the heroes you own and lists the heroes worth building next.</li>
-<li><b>History.</b> Tracks stages cleared per day and per mode, with a report for every round.</li>
-<li><b>Handles interruptions.</b> Deals with maintenance notices and popups on its own, and saves the last screens when something goes wrong.</li>
-</ul>
+<header class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <h1><span class="first">F</span>ree AFK Journey automation for PC</h1>
+      <p class="lead">Lodestar plays AFK Journey on Steam for you. It runs Auto Battle on Regular AFK stages, the Phantimal Challenge and the Legend Trials, tries the recommended Records teams when a stage gets hard, and builds new teams from your own heroes when those run out.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download for Windows</a>
+        <a class="button ghost" href="#start">How to start</a>
+      </div>
+      <p class="facts">Free · Windows 10 and 11 (64-bit) · Steam version of AFK Journey · Updates itself</p>
+    </div>
+    <div class="shot"><img src="images/run.png" alt="Lodestar's Run page with the route, stages cleared and the suggested team" width="1180" height="780"></div>
+  </div>
+</header>
 
-<h2>How it works</h2>
-<p>Lodestar looks at the game window and presses buttons like a person. It does not read or change the game's memory or files. F8 stops it at any time.</p>
+<section id="features">
+  <div class="wrap">
+    <h2><span class="first">W</span>hat it does</h2>
+    <p class="intro">Pick the modes you want, press Start run and let it go. Lodestar reads the game screen and presses buttons like a person would. It never reads or changes the game's memory or files.</p>
 
-<h2>Getting started</h2>
-<ol>
-<li>Download <code>Lodestar-&lt;version&gt;.zip</code> from the <a href="https://github.com/ImCrowns/lodestar-releases/releases/latest">latest release</a>.</li>
-<li>Unzip it to a folder like Documents and read <code>Read me first.txt</code>.</li>
-<li>Open AFK Journey, then double-click <code>AFK Journey Helper.exe</code>. The app is not signed, so if Windows says "Windows protected your PC", click More info, then Run anyway.</li>
-<li>Tick the modes you want and press Start automatic run.</li>
-</ol>
-<p class="small">Works with the Steam version of AFK Journey on Windows 10 or 11 (64-bit). Set the game language to English and add English (United States) to your Windows language list.</p>
+    <div class="row">
+      <div>
+        <h3>New teams when Records run out</h3>
+        <p>When Auto Battle loses, Lodestar copies the 10 recommended Records teams and tries them one by one. If none of them wins, it builds up to 3 new teams from the heroes you own and places them on the board itself.</p>
+        <ul>
+          <li>Suggested teams on the game's hex map, with tile numbers</li>
+          <li>Phantimal teams show which hero gets the Phantimal's buff</li>
+          <li>Read this stage shows the enemies, where they stand and what they call for</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/teams.png" alt="The Teams page with a suggested formation on the hex map" width="1180" height="780" loading="lazy"></div>
+    </div>
+
+    <div class="row flip">
+      <div>
+        <h3>Know your heroes</h3>
+        <p>One scan reads every hero you own: tier, EX weapon, skills, Magic Charms and Paragon level. A quick daily check keeps it up to date, and the team builder uses it to pick teams you can really field.</p>
+      </div>
+      <div class="shot"><img src="images/heroes.png" alt="The My heroes page listing heroes with their Paragon levels" width="1180" height="780" loading="lazy"></div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h3>Every run, remembered</h3>
+        <p>History keeps each run: the stages cleared per mode, the last team used, and a chart of the past 30 days. Runs that stopped on a problem are one click away.</p>
+      </div>
+      <div class="shot"><img src="images/history.png" alt="The History page with recent runs and a chart of stages cleared" width="1180" height="780" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2><span class="first">B</span>uilt to run on its own</h2>
+    <div class="cards">
+      <div class="card"><h3>Runs in the background</h3><p>Turn on Run in background and keep using your PC while the game plays behind your other windows.</p></div>
+      <div class="card"><h3>Starts from any screen</h3><p>It finds its way to the mode you picked, and back again if you move the game by hand.</p></div>
+      <div class="card"><h3>Rests and schedules</h3><p>Run round after round, rest between rounds, or start at set times of day.</p></div>
+      <div class="card"><h3>Handles interruptions</h3><p>Maintenance notices, loading screens and stray popups are dealt with. If something goes wrong, the last screens are saved.</p></div>
+      <div class="card"><h3>Stops on F8</h3><p>Press F8 at any time, or use the Stop button on the small strip over the game.</p></div>
+      <div class="card"><h3>Updates itself</h3><p>When a new version is out, one click updates it. Every update is signed and checked before it is used.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="first">D</span>ay and night</h2>
+    <p class="intro">Pick the look that suits your screen. The switch is at the bottom left of the window.</p>
+    <div class="looks">
+      <div class="shot"><img src="images/teams-day.png" alt="The Teams page in the day look" width="1180" height="780" loading="lazy"></div>
+      <div class="shot"><img src="images/teams.png" alt="The Teams page in the night look" width="1180" height="780" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <h2><span class="first">G</span>et started</h2>
+    <div class="steps">
+      <div class="card"><h3>Download</h3><p>Get <code>Lodestar-&lt;version&gt;.zip</code> from the <a href="https://github.com/ImCrowns/lodestar-releases/releases/latest">latest release</a>.</p></div>
+      <div class="card"><h3>Unzip</h3><p>Unzip it to a folder like Documents and read <code>Read me first.txt</code>.</p></div>
+      <div class="card"><h3>Open</h3><p>Start AFK Journey, then double-click <code>AFK Journey Helper.exe</code>. If Windows says "Windows protected your PC", click More info, then Run anyway.</p></div>
+      <div class="card"><h3>Run</h3><p>Turn on the modes you want on the Run page and press Start run.</p></div>
+    </div>
+    <p class="facts">You need the Steam version of AFK Journey with the game language set to English, and English (United States) in your Windows language list.</p>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap">
+    <h2><span class="first">Q</span>uestions</h2>
+    <details><summary>Is it free?</summary><p>Yes.</p></details>
+    <details><summary>Does it work on mobile or emulators?</summary><p>No. It only works with the Steam version of AFK Journey on Windows.</p></details>
+    <details><summary>Can I use my PC while it runs?</summary><p>Yes. Turn on Run in background under Settings, Running.</p></details>
+    <details><summary>Does it send anything about me?</summary><p>Only if you say yes. Sharing battle results is off until you agree, and player names and folders are left out of what is shared.</p></details>
+    <details><summary>Why does Windows warn me?</summary><p>The app is not signed with a paid certificate, so Windows does not know the publisher yet. Each update is signed with Lodestar's own key and checked before it is installed.</p></details>
+  </div>
+</section>
 
 <footer>
-<p>Lodestar is a hobby project. It is not made or approved by the makers of AFK Journey. Automation may be against the game's terms of service, so use it at your own risk.</p>
-<p><a href="https://github.com/ImCrowns/lodestar-releases">Lodestar on GitHub</a></p>
+  <div class="wrap">
+    <p>Lodestar is a hobby project. It is not made or approved by the makers of AFK Journey. Automation may be against the game's terms of service, so use it at your own risk.</p>
+    <p><a href="https://github.com/ImCrowns/lodestar-releases">Lodestar on GitHub</a></p>
+  </div>
 </footer>
-</main>
 </body>
 </html>
