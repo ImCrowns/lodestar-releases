@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lodestar: Free AFK Journey Automation for PC (Auto Battle)</title>
-<meta name="description" content="Free AFK Journey automation tool for Windows and Steam. Runs auto battle for AFK stages, Phantimal Challenge and Legend Trials, tries recommended Records teams and builds new teams from your heroes.">
+<meta name="description" content="Free AFK Journey automation tool for Windows. Works with Steam and the Farlight launcher. Runs auto battle for AFK stages, Phantimal Challenge and Legend Trials, tries recommended Records teams and builds new teams from your heroes.">
 <link rel="canonical" href="https://imcrowns.github.io/lodestar-releases/">
 <link rel="icon" type="image/png" href="images/logo.png">
 <meta property="og:type" content="website">
@@ -31,10 +31,10 @@
 <style>
 :root { --page: #16141a; --band: #1d1b21; --card: #232127; --line: #36323b; --ink: #f1ebe1; --muted: #aba395; --gold: #e3a646; --gold-deep: #b97f2a; --green: #3d8a4d; --green-deep: #2c6b3a; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin: 0; font: 17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--page); }
 a { color: var(--gold); }
-img { max-width: 100%; height: auto; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; letter-spacing: .2px; }
 h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.08; margin: 0 0 18px; }
@@ -92,7 +92,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/logo.png" alt="">Lodestar</a>
-    <div class="links"><a href="#features">Features</a><a href="#start">Get started</a><a href="#questions">Questions</a></div>
+    <div class="links"><a href="#video">Video</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#questions">Questions</a></div>
     <a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download</a>
   </div>
 </nav>
@@ -101,16 +101,24 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top
   <div class="wrap grid">
     <div>
       <h1><span class="first">F</span>ree AFK Journey automation for PC</h1>
-      <p class="lead">Lodestar plays AFK Journey on Steam for you. It runs Auto Battle on Regular AFK stages, the Phantimal Challenge and the Legend Trials, tries the recommended Records teams when a stage gets hard, and builds new teams from your own heroes when those run out.</p>
+      <p class="lead">Lodestar plays AFK Journey on PC for you, whether you use Steam or the Farlight launcher. It runs Auto Battle on Regular AFK stages, the Phantimal Challenge and the Legend Trials, tries the recommended Records teams when a stage gets hard, and builds new teams from your own heroes when those run out.</p>
       <div class="actions">
         <a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download for Windows</a>
         <a class="button ghost" href="#start">How to start</a>
       </div>
-      <p class="facts">Free · Windows 10 and 11 (64-bit) · Steam version of AFK Journey · Updates itself</p>
+      <p class="facts">Free · Windows 10 and 11 (64-bit) · Steam or Farlight launcher · Updates itself</p>
     </div>
     <div class="shot"><img src="images/run.png" alt="Lodestar's Run page with the route, stages cleared and the suggested team" width="1180" height="780"></div>
   </div>
 </header>
+
+<section class="band" id="video">
+  <div class="wrap">
+    <h2><span class="first">S</span>ee how it works</h2>
+    <p class="intro">Here is a quick look at how Lodestar plays AFK Journey on PC.</p>
+    <div class="shot"><video src="video/lodestar.mp4" poster="images/video-cover-plain.jpg" width="1920" height="1080" controls playsinline preload="none"></video></div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">
@@ -152,6 +160,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top
   <div class="wrap">
     <h2><span class="first">B</span>uilt to run on its own</h2>
     <div class="cards">
+      <div class="card"><h3>Power up</h3><p>One press on the Run page claims rewards, levels heroes and equips better gear, even mid-run. Forging runs only if turned on, and History keeps a receipt.</p></div>
       <div class="card"><h3>Runs in the background</h3><p>Turn on Run in background and keep using your PC while the game plays behind your other windows.</p></div>
       <div class="card"><h3>Starts from any screen</h3><p>It finds its way to the mode you picked, and back again if you move the game by hand.</p></div>
       <div class="card"><h3>Rests and schedules</h3><p>Run round after round, rest between rounds, or start at set times of day.</p></div>
@@ -182,7 +191,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top
       <div class="card"><h3>Open</h3><p>Start AFK Journey, then double-click <code>AFK Journey Helper.exe</code>. If Windows says "Windows protected your PC", click More info, then Run anyway.</p></div>
       <div class="card"><h3>Run</h3><p>Turn on the modes you want on the Run page and press Start run.</p></div>
     </div>
-    <p class="facts">You need the Steam version of AFK Journey with the game language set to English, and English (United States) in your Windows language list.</p>
+    <p class="facts">You need AFK Journey on PC, from Steam or the Farlight launcher, with the game language set to English, and English (United States) in your Windows language list.</p>
   </div>
 </section>
 
@@ -190,9 +199,9 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top
   <div class="wrap">
     <h2><span class="first">Q</span>uestions</h2>
     <details><summary>Is it free?</summary><p>Yes.</p></details>
-    <details><summary>Does it work on mobile or emulators?</summary><p>No. It only works with the Steam version of AFK Journey on Windows.</p></details>
+    <details><summary>Does it work on mobile or emulators?</summary><p>No. It only works with AFK Journey on Windows, from Steam or the Farlight launcher.</p></details>
     <details><summary>Can I use my PC while it runs?</summary><p>Yes. Turn on Run in background under Settings, Running.</p></details>
-    <details><summary>Does it send anything about me?</summary><p>Only if you say yes. Sharing battle results is off until you agree, and player names and folders are left out of what is shared. An error report is sent only when you press Send in Settings, after you have seen all of it.</p></details>
+    <details><summary>Does it send anything about me?</summary><p>On a new install, sharing battle data with the author starts on, and a notice tells you before anything is sent. Player names and folders are left out of what is shared. You can see what is sent, and turn it off, under Settings, Teams. An error report is sent only when you press Send in Settings, after you have seen all of it.</p></details>
     <details><summary>Why does Windows warn me?</summary><p>The app is not signed with a paid certificate, so Windows does not know the publisher yet. Each update is signed with Lodestar's own key and checked before it is installed.</p></details>
   </div>
 </section>

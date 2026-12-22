@@ -3,12 +3,14 @@
 <h1 align="center">Lodestar: free AFK Journey automation for PC</h1>
 
 <p align="center">
-Lodestar plays AFK Journey on Steam for you. It runs Auto Battle on Regular AFK stages, the Phantimal Challenge and the Legend Trials, tries the recommended Records teams when a stage gets hard, and builds new teams from your own heroes when those run out.
+Lodestar plays AFK Journey on PC for you, whether you use Steam or the Farlight launcher. It runs Auto Battle on Regular AFK stages, the Phantimal Challenge and the Legend Trials, tries the recommended Records teams when a stage gets hard, and builds new teams from your own heroes when those run out.
 </p>
 
 <p align="center">
 <a href="https://github.com/ImCrowns/lodestar-releases/releases/latest"><b>Download the latest version</b></a> · <a href="https://imcrowns.github.io/lodestar-releases/">Website</a>
 </p>
+
+<p align="center"><a href="https://imcrowns.github.io/lodestar-releases/#video"><img src="images/video-cover.jpg" alt="Watch the Lodestar video (1:30)" width="860"></a><br><a href="https://imcrowns.github.io/lodestar-releases/#video">Watch the video (1:30, with sound)</a></p>
 
 <p align="center"><img src="images/run.png" alt="Lodestar's Run page" width="860"></p>
 
@@ -17,6 +19,7 @@ Lodestar plays AFK Journey on Steam for you. It runs Auto Battle on Regular AFK 
 - **Auto battles every mode.** Regular AFK stages, the Phantimal Challenge and every open Legend Trial tower (Light, Nature, Eternity, Will), in the order you pick.
 - **Tries Records teams.** When Auto Battle loses, Lodestar copies the 10 recommended teams from Records and tries them one by one. Extreme-rated teams go last.
 - **Builds new teams.** When no recommended team wins, it builds up to 3 teams from the heroes you own, places them on the board and battles.
+- **Power up.** One press on the Run page claims rewards, levels heroes and equips better gear, even mid-run. Forging runs only if turned on, and History keeps a receipt.
 - **Teams.** Suggested teams on the game's hex map with tile numbers, the heroes worth building next, and **Read this stage** for the enemies, where they stand and what they call for. Phantimal teams show which hero gets the Phantimal's buff.
 - **My heroes.** One scan reads every hero's tier, EX weapon, skills, Magic Charms and Paragon level.
 - **History.** Every run, the stages cleared per mode and a chart of the past 30 days.
@@ -38,7 +41,7 @@ Lodestar looks at the game window and presses buttons like a person. It reads th
 ## What you need
 
 - Windows 10 or 11, 64-bit.
-- The Steam version of AFK Journey on PC, with the game language set to English.
+- AFK Journey for PC, from Steam or the Farlight launcher, with the game language set to English.
 - English (United States) in your Windows language list. Lodestar uses Windows' built-in text reader to read stage numbers.
 
 ## Getting started
@@ -52,11 +55,11 @@ Lodestar looks at the game window and presses buttons like a person. It reads th
 
 **Is it free?** Yes.
 
-**Does it work on mobile or emulators?** No. It only works with the Steam version of AFK Journey on Windows.
+**Does it work on mobile or emulators?** No. It only works with AFK Journey on Windows, from Steam or the Farlight launcher.
 
 **Can I use my PC while it runs?** Yes. Turn on **Run in background** under **Settings**, **Running**.
 
-**Does it send anything about me?** Only if you say yes. Sharing battle results is off until you agree, and player names and folders are left out of what is shared.
+**Does it send anything about me?** On a new install, sharing battle data with the author starts on, and a notice tells you before anything is sent. Player names and folders are left out of what is shared. You can see what is sent, and turn it off, under Settings, Teams.
 
 ## Disclaimer
 
