@@ -6,12 +6,17 @@
 <title>Lodestar: Free AFK Journey Automation for PC (Auto Battle)</title>
 <meta name="description" content="Free AFK Journey automation tool for Windows. Works with Steam and the Farlight launcher. Runs auto battle for AFK stages, Phantimal Challenge and Legend Trials, tries recommended Records teams and builds new teams from your heroes.">
 <link rel="canonical" href="https://imcrowns.github.io/lodestar-releases/">
+<meta name="theme-color" content="#14172a">
+<link rel="preload" href="fonts/LodestarTitle-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/LodestarTitle-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 <link rel="icon" type="image/png" href="images/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lodestar: Free AFK Journey Automation Tool for PC">
-<meta property="og:description" content="A free Windows helper for AFK Journey on Steam: auto battle, Phantimal Challenge, Legend Trials, Records teams and new teams built from your heroes.">
+<meta property="og:description" content="A free Windows helper for AFK Journey, from Steam or the Farlight launcher: auto battle, Phantimal Challenge, Legend Trials, Records teams and new teams built from your heroes.">
 <meta property="og:url" content="https://imcrowns.github.io/lodestar-releases/">
-<meta property="og:image" content="https://imcrowns.github.io/lodestar-releases/images/run.png">
+<meta property="og:image" content="https://imcrowns.github.io/lodestar-releases/images/video-cover-plain.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -19,7 +24,7 @@
   "@type": "SoftwareApplication",
   "name": "Lodestar",
   "alternateName": "AFK Journey Helper",
-  "description": "A free AFK Journey automation tool for Windows that runs auto battle for AFK stages, the Phantimal Challenge and Legend Trials on Steam.",
+  "description": "A free AFK Journey automation tool for Windows that runs auto battle for AFK stages, the Phantimal Challenge and Legend Trials. Works with Steam and the Farlight launcher.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Windows 10, Windows 11",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -28,199 +33,205 @@
   "url": "https://imcrowns.github.io/lodestar-releases/"
 }
 </script>
-<style>
-:root { --page: #16141a; --band: #1d1b21; --card: #232127; --line: #36323b; --ink: #f1ebe1; --muted: #aba395; --gold: #e3a646; --gold-deep: #b97f2a; --green: #3d8a4d; --green-deep: #2c6b3a; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-body { margin: 0; font: 17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--page); }
-a { color: var(--gold); }
-img, video { max-width: 100%; height: auto; display: block; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; letter-spacing: .2px; }
-h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.08; margin: 0 0 18px; }
-h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin: 0 0 14px; }
-h3 { font-size: 1.3rem; margin: 0 0 8px; }
-.first { color: var(--green); }
-nav { position: sticky; top: 0; z-index: 5; background: rgba(22, 20, 26, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: italic 700 1.3rem Georgia, serif; }
-.brand img { width: 34px; height: 34px; }
-nav .links { display: flex; gap: 22px; margin-left: auto; }
-nav .links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
-nav .links a:hover { color: var(--ink); }
-.button { display: inline-block; padding: 12px 26px; border-radius: 12px; background: linear-gradient(180deg, var(--green), var(--green-deep)); color: #fff; font: italic 700 1.1rem Georgia, serif; text-decoration: none; box-shadow: 0 6px 18px rgba(30, 90, 45, .35); border: 1px solid #4fa060; }
-.button:hover { filter: brightness(1.08); }
-.button.ghost { background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--ink); }
-nav .button { padding: 8px 18px; font-size: 1rem; }
-.hero { padding: 72px 0 40px; background: radial-gradient(1100px 420px at 70% -10%, rgba(227, 166, 70, .16), transparent 70%); }
-.hero .grid { display: grid; grid-template-columns: 1fr; gap: 42px; }
-.lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 0 26px; }
-.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.facts { margin-top: 16px; font-size: .92rem; color: var(--muted); }
-.shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 0 6px rgba(227, 166, 70, .08); background: var(--card); }
-section { padding: 64px 0; }
-section.band { background: var(--band); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.intro { max-width: 680px; color: var(--muted); margin: 0 0 36px; }
-.row { display: grid; grid-template-columns: 1fr; gap: 30px; align-items: center; margin-bottom: 64px; }
-.row:last-child { margin-bottom: 0; }
-.row p { color: var(--muted); margin: 0 0 12px; }
-.row ul { margin: 0; padding-left: 20px; color: var(--muted); }
-.row li { margin-bottom: 6px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-.card p { margin: 0; color: var(--muted); font-size: .97rem; }
-.steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.steps .card { position: relative; padding-top: 52px; }
-.steps .card::before { counter-increment: step; content: counter(step); position: absolute; top: 16px; left: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #1a1408; font: 700 .95rem "Segoe UI", sans-serif; display: grid; place-items: center; }
-.looks { display: grid; grid-template-columns: 1fr; gap: 18px; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
-summary { cursor: pointer; font-weight: 600; }
-details p { margin: 10px 0 0; color: var(--muted); }
-code { background: #2c2930; padding: 1px 6px; border-radius: 6px; font-size: .92em; }
-footer { padding: 40px 0 56px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
-@media (min-width: 900px) {
-  .hero .grid { grid-template-columns: 0.9fr 1.3fr; align-items: center; }
-  .row { grid-template-columns: 1fr 1.35fr; gap: 48px; }
-  .row.flip > :first-child { order: 2; }
-  .row.flip { grid-template-columns: 1.35fr 1fr; }
-  .looks { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 640px) { nav .links { display: none; } }
-</style>
 </head>
 <body>
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="images/logo.png" alt="">Lodestar</a>
-    <div class="links"><a href="#video">Video</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#questions">Questions</a></div>
+<a class="skip" href="#battles">Skip to the content</a>
+<header class="bar">
+  <div>
+    <a class="brand" href="#top"><img src="art/emblem.webp" alt="" width="256" height="256">Lodestar</a>
+    <nav class="links" aria-label="Sections"><a href="#battles">Battles</a><a href="#teams">Teams</a><a href="#video">Video</a><a href="#heroes">Heroes</a><a href="#start">Get started</a><a href="#questions">Questions</a></nav>
     <a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap grid">
-    <div>
-      <h1><span class="first">F</span>ree AFK Journey automation for PC</h1>
-      <p class="lead">Lodestar plays AFK Journey on PC for you, whether you use Steam or the Farlight launcher. It runs Auto Battle on Regular AFK stages, the Phantimal Challenge and the Legend Trials, tries the recommended Records teams when a stage gets hard, and builds new teams from your own heroes when those run out.</p>
-      <div class="actions">
-        <a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download for Windows</a>
-        <a class="button ghost" href="#start">How to start</a>
-      </div>
-      <p class="facts">Free · Windows 10 and 11 (64-bit) · Steam or Farlight launcher · Updates itself</p>
-    </div>
-    <div class="shot"><img src="images/run.png" alt="Lodestar's Run page with the route, stages cleared and the suggested team" width="1180" height="780"></div>
+    <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20" stroke="#fff6e9" stroke-width="2.4" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="#battles">Battles</a><a href="#teams">Teams</a><a href="#video">Video</a><a href="#heroes">Heroes</a><a href="#start">Get started</a><a href="#questions">Questions</a></nav></details>
   </div>
 </header>
 
-<section class="band" id="video">
-  <div class="wrap">
-    <h2><span class="first">S</span>ee how it works</h2>
-    <p class="intro">Here is a quick look at how Lodestar plays AFK Journey on PC.</p>
-    <div class="shot"><video src="video/lodestar.mp4" poster="images/video-cover-plain.jpg" width="1920" height="1080" controls playsinline preload="none"></video></div>
+<main>
+<section class="hero" id="top">
+  <div class="scene" style="--pic:url(art/falcon-tower.webp)" aria-hidden="true"></div>
+  <div class="art"><img src="art/journey.webp" alt="Chippy, the Magister and friends from AFK Journey walking along a mossy branch" width="1830" height="1000" fetchpriority="high"></div>
+  <svg class="edge down" viewBox="0 0 300 1000" preserveAspectRatio="none" aria-hidden="true"><path fill="#5c3e70" d="M0 0H230C290 260 268 420 222 620S138 880 106 1000H0Z"/><path fill="#e2862c" d="M0 0H212C272 260 250 420 204 620S120 880 88 1000H0Z"/><path fill="#ffcf83" d="M0 0H194C254 260 232 420 186 620S102 880 70 1000H0Z"/><path fill="#14172a" d="M0 0H176C236 260 214 420 168 620S84 880 52 1000H0Z"/></svg><svg class="edge across" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#5c3e70" d="M0 30C100 -8 190 2 260 18S360 28 400 8V60H0Z"/><path fill="#e2862c" d="M0 38C100 0 190 10 260 26S360 36 400 16V60H0Z"/><path fill="#ffcf83" d="M0 45C100 7 190 17 260 33S360 43 400 23V60H0Z"/><path fill="#14172a" d="M0 52C100 14 190 24 260 40S360 50 400 30V60H0Z"/></svg>
+  <i class="twinkle" style="left:63%;top:17%;--w:44px"></i><i class="twinkle" style="left:69%;top:12%;--w:24px;--d:1.1s"></i><i class="twinkle" style="left:90%;top:30%;--w:32px;--d:2.2s;--t:5s"></i><i class="twinkle" style="left:38%;top:16%;--w:20px;--d:.6s;--t:5s"></i>
+  <div class="words">
+    <h1 class="title"><span class="cap">L</span>odestar plays AFK&nbsp;Journey for you.</h1>
+    <p class="lead">A free app for Windows. It pushes your stages, changes teams when you lose and keeps your heroes powered up.</p>
+    <div class="actions"><a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download for Windows</a><a class="button plain" href="#video">Watch the video</a></div>
+    <p class="pills">Works with <span class="pill">Steam</span> <span class="pill">Farlight launcher</span></p>
   </div>
 </section>
 
-<section id="features">
-  <div class="wrap">
-    <h2><span class="first">W</span>hat it does</h2>
-    <p class="intro">Pick the modes you want, press Start run and let it go. Lodestar reads the game screen and presses buttons like a person would. It never reads or changes the game's memory or files.</p>
+<section class="lost oncream">
+  <video data-loop src="clips/chippy.mp4" poster="clips/chippy.jpg" width="1600" height="744" muted loop playsinline preload="none" aria-label="Chippy, angry"></video>
+  <div class="words">
+    <h2 class="title"><span class="cap">L</span>ost again?</h2>
+    <strong>Tired of looking at your phone?</strong>
+    <p class="lead">Lodestar keeps trying until the stage is cleared or it runs out of teams.</p>
+  </div>
+</section>
 
-    <div class="row">
-      <div>
-        <h3>New teams when Records run out</h3>
-        <p>When Auto Battle loses, Lodestar copies the 10 recommended Records teams and tries them one by one. If none of them wins, it builds up to 3 new teams from the heroes you own and places them on the board itself.</p>
-        <ul>
-          <li>Suggested teams on the game's hex map, with tile numbers</li>
-          <li>Phantimal teams show which hero gets the Phantimal's buff</li>
-          <li>Read this stage shows the enemies, where they stand and what they call for</li>
-        </ul>
+<div class="banner" aria-hidden="true"><div><span>Battle Begins</span></div></div>
+
+<section class="battles night" id="battles">
+  <div class="scene" style="--pic:url(art/hall-of-ancients.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="words">
+      <h2 class="title"><span class="cap">I</span>t pushes battles for you.</h2>
+      <ul class="modes"><li><img src="art/afk.webp" alt="">AFK stages</li><li><img src="art/phantimal.webp" alt="">Phantimal Challenge</li><li><img src="art/trials.webp" alt="">Legend Trials</li></ul>
+      <p class="lead">Turn on the modes you want, drag them into order and press Start run.</p>
+      <div class="motionrow"><button class="pause" type="button">Pause the clips</button><span class="small">Real AFK Journey battles, sped up</span></div>
+    </div>
+    <div class="phones rise" tabindex="0" role="group" aria-label="Battle clips"><figure style="--n:0"><video class="clip" data-loop src="clips/afk-stage.mp4" poster="clips/afk-stage.jpg" width="484" height="860" muted loop playsinline preload="none" aria-label="AFK Stage 215"></video><figcaption>AFK Stage 215</figcaption></figure><figure style="--n:1"><video class="clip" data-loop src="clips/phantimal.mp4" poster="clips/phantimal.jpg" width="484" height="860" muted loop playsinline preload="none" aria-label="Phantimal Apex 437"></video><figcaption>Phantimal Apex 437</figcaption></figure><figure style="--n:2"><video class="clip" data-loop src="clips/season-apex.mp4" poster="clips/season-apex.jpg" width="484" height="860" muted loop playsinline preload="none" aria-label="Season Apex 201"></video><figcaption>Season Apex 201</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="tries night" id="teams">
+  <div class="scene" style="--pic:url(art/lantern-lane.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="top">
+      <h2 class="title"><span class="cap">T</span>ries up to 10 recommended teams.</h2>
+      <p class="lead">When Auto Battle loses, Lodestar copies the teams from Records and works through them until one wins.</p>
+    </div>
+    <figure><video class="app" data-loop src="clips/run.mp4" data-poster="clips/run.jpg" width="1440" height="810" muted loop playsinline preload="none" aria-label="The Run page: Lodestar changes teams until one wins the stage"></video><figcaption>Example run, sped up</figcaption></figure>
+  </div>
+</section>
+
+<section class="fresh-teams night">
+  <div class="scene" style="--pic:url(art/windweep-lake.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="words">
+      <h2 class="title"><span class="cap">N</span>one of them worked?</h2>
+      <p class="lead">Lodestar builds up to 3 fresh teams from the heroes you own and puts them on the board.</p>
+      <button class="button" id="another" type="button">Show another team</button>
+      <p class="small teamline" id="teamline" aria-live="polite">Example team 1 of 3: Mehira, Marene, Kazim, Rolan and Eryndor.</p>
+    </div>
+    <div class="board" aria-hidden="true"><span class="tile" style="--x:0.50;--y:0">4</span><span class="tile" style="--x:1.50;--y:0">2</span><span class="tile" style="--x:2.49;--y:0">1</span><span class="tile" style="--x:0;--y:1">9</span><span class="tile" style="--x:1;--y:1">7</span><span class="tile" style="--x:2;--y:1">5</span><span class="tile" style="--x:3;--y:1">3</span><span class="tile" style="--x:0.50;--y:2">12</span><span class="tile" style="--x:1.50;--y:2">10</span><span class="tile" style="--x:2.49;--y:2">8</span><span class="tile" style="--x:3.50;--y:2">6</span><span class="tile" style="--x:2;--y:3">13</span><span class="tile" style="--x:3;--y:3">11</span><div class="token" data-hero="Mehira" style="--x:2;--y:1"><img class="face" src="heroes/mehira.webp" alt=""><img src="art/rim.webp" alt=""><b>5</b></div><div class="token" data-hero="Marene" style="--x:0.50;--y:2"><img class="face" src="heroes/marene.webp" alt=""><img src="art/rim.webp" alt=""><b>12</b></div><div class="token" data-hero="Kazim" style="--x:1.50;--y:2"><img class="face" src="heroes/kazim.webp" alt=""><img src="art/rim.webp" alt=""><b>10</b></div><div class="token" data-hero="Rolan" style="--x:2;--y:3"><img class="face" src="heroes/rolan.webp" alt=""><img src="art/rim.webp" alt=""><b>13</b></div><div class="token" data-hero="Eryndor" style="--x:3;--y:3"><img class="face" src="heroes/eryndor.webp" alt=""><img src="art/rim.webp" alt=""><b>11</b></div></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#5c3e70" d="M0 52C260 -24 420 92 720 44S1200 10 1440 30V120H0Z"/><path fill="#ee7e1c" d="M0 66C260 -10 420 106 720 58S1200 24 1440 44V120H0Z"/><path fill="#ffcf83" d="M0 78C260 2 420 118 720 70S1200 36 1440 56V120H0Z"/><path fill="#f3ecde" d="M0 90C260 14 420 130 720 82S1200 48 1440 68V120H0Z"/></svg>
+</section>
+
+<section class="watch oncream" id="video">
+  <svg class="rosette" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="480" fill="#eee5d3"/><circle cx="500" cy="500" r="372" fill="#e9dec8" stroke="#decea9" stroke-width="2"/><g class="turn"><path d="M500.0 148.0L600.3 257.9L748.9 251.1L742.1 399.7L852.0 500.0L742.1 600.3L748.9 748.9L600.3 742.1L500.0 852.0L399.7 742.1L251.1 748.9L257.9 600.3L148.0 500.0L257.9 399.7L251.1 251.1L399.7 257.9Z" fill="#f4eddf"/><path d="M500.0 178.0L591.8 278.3L727.7 272.3L721.7 408.2L822.0 500.0L721.7 591.8L727.7 727.7L591.8 721.7L500.0 822.0L408.2 721.7L272.3 727.7L278.3 591.8L178.0 500.0L278.3 408.2L272.3 272.3L408.2 278.3Z" fill="#e9dec8"/></g></svg>
+  <div class="pad">
+    <h2 class="title"><span class="cap">S</span>ee it play.</h2>
+    <div class="frame"><video id="film" src="video/lodestar.mp4" data-poster="images/video-cover-plain.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="The Lodestar video, one and a half minutes with sound"></video><button class="button play" type="button" hidden>Play the video</button></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><path fill="#5c3e70" d="M0 52C260 -24 420 92 720 44S1200 10 1440 30V120H0Z"/><path fill="#ee7e1c" d="M0 66C260 -10 420 106 720 58S1200 24 1440 44V120H0Z"/><path fill="#ffcf83" d="M0 78C260 2 420 118 720 70S1200 36 1440 56V120H0Z"/><path fill="#14172a" d="M0 90C260 14 420 130 720 82S1200 48 1440 68V120H0Z"/></svg>
+</section>
+
+<section class="power night">
+  <div class="scene" style="--pic:url(art/twilight-village.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="top">
+      <h2 class="title"><span class="cap">I</span>t powers up your heroes.</h2>
+      <p class="lead">One press on Power up does all of this, even in the middle of a run. Forging stays off until you turn it on.</p>
+    </div>
+    <div class="strip rise" tabindex="0" role="group" aria-label="Power up clips"><figure style="--n:0"><video class="clip" data-loop src="clips/rewards.mp4" data-poster="clips/rewards.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="Collects rewards"></video><figcaption>Collects rewards</figcaption></figure><figure style="--n:1"><video class="clip" data-loop src="clips/level.mp4" data-poster="clips/level.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="Levels heroes"></video><figcaption>Levels heroes</figcaption></figure><figure style="--n:2"><video class="clip" data-loop src="clips/level-all.mp4" data-poster="clips/level-all.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="Uses Level Up All"></video><figcaption>Uses Level Up All</figcaption></figure><figure style="--n:3"><video class="clip" data-loop src="clips/equip.mp4" data-poster="clips/equip.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="Equips better gear"></video><figcaption>Equips better gear</figcaption></figure><figure style="--n:4"><video class="clip" data-loop src="clips/forge.mp4" data-poster="clips/forge.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="Forges gear"></video><figcaption>Forges gear</figcaption></figure></div>
+    <div class="motionrow"><button class="pause" type="button">Pause the clips</button></div>
+  </div>
+</section>
+
+<section class="scan night" id="heroes">
+  <div class="scene" style="--pic:url(art/wuthering-trail.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="top">
+      <h2 class="title"><span class="cap">O</span>ne scan reads every hero.</h2>
+      <p class="lead">Tier, EX weapon, skills, Magic Charms and Paragon level.</p>
+    </div>
+    <div class="heroes-grid">
+      <div class="wall"><img class="dim" src="heroes/wall.webp" alt="" width="1100" height="660" loading="lazy"><img class="lit" src="heroes/wall.webp" alt="Portraits of 66 AFK Journey heroes" width="1100" height="660" loading="lazy"><i></i></div>
+      <div class="raise">
+        <h3 class="title"><span class="cap">U</span>nsure who to build next?</h3>
+        <p class="small">Picked from winning teams and the heroes you own.</p>
+        <img class="shot" src="images/build-next.webp" alt="Build next on the Teams page: the hero to raise first, then a list of the next upgrades" width="1800" height="1013" loading="lazy">
       </div>
-      <div class="shot"><img src="images/teams.png" alt="The Teams page with a suggested formation on the hex map" width="1180" height="780" loading="lazy"></div>
-    </div>
-
-    <div class="row flip">
-      <div>
-        <h3>Know your heroes</h3>
-        <p>One scan reads every hero you own: tier, EX weapon, skills, Magic Charms and Paragon level. A quick daily check keeps it up to date, and the team builder uses it to pick teams you can really field.</p>
-      </div>
-      <div class="shot"><img src="images/heroes.png" alt="The My heroes page listing heroes with their Paragon levels" width="1180" height="780" loading="lazy"></div>
-    </div>
-
-    <div class="row">
-      <div>
-        <h3>Every run, remembered</h3>
-        <p>History keeps each run: the stages cleared per mode, the last team used, and a chart of the past 30 days. Runs that stopped on a problem are one click away.</p>
-      </div>
-      <div class="shot"><img src="images/history.png" alt="The History page with recent runs and a chart of stages cleared" width="1180" height="780" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2><span class="first">B</span>uilt to run on its own</h2>
-    <div class="cards">
-      <div class="card"><h3>Power up</h3><p>One press on the Run page claims rewards, levels heroes and equips better gear, even mid-run. Forging runs only if turned on, and History keeps a receipt.</p></div>
-      <div class="card"><h3>Runs in the background</h3><p>Turn on Run in background and keep using your PC while the game plays behind your other windows.</p></div>
-      <div class="card"><h3>Starts from any screen</h3><p>It finds its way to the mode you picked, and back again if you move the game by hand.</p></div>
-      <div class="card"><h3>Rests and schedules</h3><p>Run round after round, rest between rounds, or start at set times of day.</p></div>
-      <div class="card"><h3>Handles interruptions</h3><p>Maintenance notices, loading screens and stray popups are dealt with. If something goes wrong, the last screens are saved.</p></div>
-      <div class="card"><h3>Stops on F8</h3><p>Press F8 at any time, or use the Stop button on the small strip over the game.</p></div>
-      <div class="card"><h3>Updates itself</h3><p>When a new version is out, one click updates it. Every update is signed and checked before it is used.</p></div>
+<section class="behind night">
+  <div class="scene" style="--pic:url(art/falcon-tower.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="words">
+      <h2 class="title"><span class="cap">P</span>lays in the background.</h2>
+      <p class="lead">Turn on Run in background, and the game plays behind your other windows while you use your PC.</p>
+    </div>
+    <div class="desk"><video class="clip" data-loop src="clips/phantimal.mp4" poster="clips/phantimal.jpg" width="484" height="860" muted loop playsinline preload="none" aria-label="A battle running behind another window"></video>
+      <div class="doc" aria-hidden="true"><header>Homework.docx</header><ul><li style="--w:72%;--n:0"></li><li style="--w:94%;--n:1"></li><li style="--w:86%;--n:2"></li><li style="--w:98%;--n:3"></li><li style="--w:60%;--n:4"></li><li style="--w:90%;--n:5"></li><li style="--w:78%;--n:6"></li></ul></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2><span class="first">D</span>ay and night</h2>
-    <p class="intro">Pick the look that suits your screen. The switch is at the bottom left of the window.</p>
-    <div class="looks">
-      <div class="shot"><img src="images/teams-day.png" alt="The Teams page in the day look" width="1180" height="780" loading="lazy"></div>
-      <div class="shot"><img src="images/teams.png" alt="The Teams page in the night look" width="1180" height="780" loading="lazy"></div>
+<section class="alone night">
+  <div class="scene" style="--pic:url(art/lantern-lane.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="words">
+      <h2 class="title"><span class="cap">C</span>ome back to cleared stages.</h2>
+      <ul class="points"><li><img src="art/emblem.webp" alt="" width="256" height="256"><span>Skips a stuck stage until you upgrade, if you turn that on.</span></li><li><img src="art/emblem.webp" alt="" width="256" height="256"><span>Keeps each game account's data apart.</span></li><li><img src="art/emblem.webp" alt="" width="256" height="256"><span>Can rest between rounds, and start and stop at set times.</span></li><li><img src="art/emblem.webp" alt="" width="256" height="256"><span>Finds its way back after popups and loading screens. With Rest between rounds on, it also waits out maintenance.</span></li><li><img src="art/emblem.webp" alt="" width="256" height="256"><span>Stops when you press F8.</span></li></ul>
     </div>
+    <figure><img class="shot" src="images/history.webp" alt="The History page: a path through the last runs, with a card for the picked run" width="1800" height="1013" loading="lazy"></figure>
   </div>
 </section>
 
-<section class="band" id="start">
-  <div class="wrap">
-    <h2><span class="first">G</span>et started</h2>
-    <div class="steps">
-      <div class="card"><h3>Download</h3><p>Get <code>Lodestar-&lt;version&gt;.zip</code> from the <a href="https://github.com/ImCrowns/lodestar-releases/releases/latest">latest release</a>.</p></div>
-      <div class="card"><h3>Unzip</h3><p>Unzip it to a folder like Documents and read <code>Read me first.txt</code>.</p></div>
-      <div class="card"><h3>Open</h3><p>Start AFK Journey, then double-click <code>AFK Journey Helper.exe</code>. If Windows says "Windows protected your PC", click More info, then Run anyway.</p></div>
-      <div class="card"><h3>Run</h3><p>Turn on the modes you want on the Run page and press Start run.</p></div>
+<section class="looks night">
+  <div class="scene" style="--pic:url(art/windweep-lake.webp)" aria-hidden="true"></div>
+  <div class="pad">
+    <div class="top">
+      <h2 class="title"><span class="cap">M</span>ade for day and night.</h2>
+      <div class="switch" role="group" aria-label="Look of the app"><button type="button" data-look="day" aria-pressed="false"><span style="background-image:url(images/run-day-small.webp)"></span>Day</button><button type="button" data-look="night" aria-pressed="true"><span style="background-image:url(images/run-small.webp)"></span>Night</button></div>
     </div>
-    <p class="facts">You need AFK Journey on PC, from Steam or the Farlight launcher, with the game language set to English, and English (United States) in your Windows language list.</p>
+    <div class="stage"><img class="under" src="images/run.webp" alt="The Run page in the night look" width="1800" height="1013" loading="lazy"><i class="plumstar"></i><i class="goldstar"></i><img class="over" src="images/run.webp" alt="" width="1800" height="1013" loading="lazy"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#5c3e70" d="M0 52C260 -24 420 92 720 44S1200 10 1440 30V120H0Z"/><path fill="#ee7e1c" d="M0 66C260 -10 420 106 720 58S1200 24 1440 44V120H0Z"/><path fill="#ffcf83" d="M0 78C260 2 420 118 720 70S1200 36 1440 56V120H0Z"/><path fill="#f3ecde" d="M0 90C260 14 420 130 720 82S1200 48 1440 68V120H0Z"/></svg>
+</section>
+
+<section class="begin oncream" id="start">
+  <div class="pad">
+    <h2 class="title"><span class="cap">G</span>et started.</h2>
+    <ol class="path">
+      <li><img src="art/emblem.webp" alt="" width="256" height="256"><h3>Download</h3><p>Get the file that ends in .zip from the <a href="https://github.com/ImCrowns/lodestar-releases/releases/latest">latest release</a>.</p></li>
+      <li><img src="art/emblem.webp" alt="" width="256" height="256"><h3>Unzip</h3><p>Put the folder somewhere like Documents and read “Read me first.txt”.</p></li>
+      <li><img src="art/emblem.webp" alt="" width="256" height="256"><h3>Open</h3><p>Start AFK Journey, then double-click “AFK Journey Helper.exe”. If Windows says it protected your PC, click More info, then Run anyway.</p></li>
+      <li><img src="art/emblem.webp" alt="" width="256" height="256"><h3>Run</h3><p>Turn on the modes you want and press Start run. With the Farlight launcher, press Reopen game first if Lodestar shows it, and follow what it says.</p></li>
+    </ol>
+    <div class="last"><a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download for Windows</a><p class="small">You need Windows 10 or 11 (64-bit), AFK Journey from Steam or the Farlight launcher with the game language set to English, and English (United States) in your Windows language list.</p></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><path fill="#5c3e70" d="M0 52C260 -24 420 92 720 44S1200 10 1440 30V120H0Z"/><path fill="#ee7e1c" d="M0 66C260 -10 420 106 720 58S1200 24 1440 44V120H0Z"/><path fill="#ffcf83" d="M0 78C260 2 420 118 720 70S1200 36 1440 56V120H0Z"/><path fill="#14172a" d="M0 90C260 14 420 130 720 82S1200 48 1440 68V120H0Z"/></svg>
+</section>
+
+<section class="winners night" id="winners">
+  <div class="pad">
+    <h2 class="title"><span class="cap">T</span>eams that won</h2>
+    <ul>
+      <li><a href="legend-trial-teams/"><b>Legend Trial teams</b><span>Towers of Light, Nature, Eternity and Will, Season 8</span></a></li>
+      <li><a href="apex-stage-teams/"><b>Apex stage teams</b><span>Type in your Phantimal or Regular Apex stage</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="band" id="teams">
-  <div class="wrap">
-    <h2><span class="first">T</span>eams that won</h2>
-    <div class="cards">
-      <div class="card"><h3><a href="legend-trial-teams/">Legend Trial teams</a></h3><p>Winning teams for the Towers of Light, Nature, Eternity and Will in Season 8.</p></div>
-      <div class="card"><h3><a href="apex-stage-teams/">Apex stage teams</a></h3><p>Type in your Phantimal or Regular Apex stage and see teams that won there or close by.</p></div>
-    </div>
+<section class="questions night" id="questions">
+  <div class="pad">
+    <h2 class="title"><span class="cap">Q</span>uestions</h2>
+    <div><details class="ask"><summary>Is it free?</summary><p>Yes.</p></details>
+<details class="ask"><summary>Does it work on mobile or emulators?</summary><p>No. It only works with AFK Journey on Windows, from Steam or the Farlight launcher.</p></details>
+<details class="ask"><summary>Can I use my PC while it runs?</summary><p>Yes. Turn on Run in background under Settings, Running. For each click, Lodestar waits until your mouse is still, then slides the game under it for about a quarter of a second. Do not minimize the game, or the run stops.</p></details>
+<details class="ask"><summary>Does it send anything about me?</summary><p>Yes, battle data. Sharing it with the author is on by default on a new install, and a notice tells you before anything is sent. Player names and folders are left out of what is shared. It is sent under a random ID. The server sees your internet address and keeps a scrambled form of it for up to a day. You can see what is sent, and turn it off, under Settings, Help. An error report is sent only when you press Send, after you have seen all of it.</p></details>
+<details class="ask"><summary>Why does Windows warn me?</summary><p>The app has no paid certificate, so Windows does not know who made it. Each update is signed with Lodestar's own key and checked before it is installed.</p></details>
+</div>
   </div>
 </section>
 
-<section id="questions">
-  <div class="wrap">
-    <h2><span class="first">Q</span>uestions</h2>
-    <details><summary>Is it free?</summary><p>Yes.</p></details>
-    <details><summary>Does it work on mobile or emulators?</summary><p>No. It only works with AFK Journey on Windows, from Steam or the Farlight launcher.</p></details>
-    <details><summary>Can I use my PC while it runs?</summary><p>Yes. Turn on Run in background under Settings, Running.</p></details>
-    <details><summary>Does it send anything about me?</summary><p>On a new install, sharing battle data with the author starts on, and a notice tells you before anything is sent. Player names and folders are left out of what is shared. You can see what is sent, and turn it off, under Settings, Teams. An error report is sent only when you press Send in Settings, after you have seen all of it.</p></details>
-    <details><summary>Why does Windows warn me?</summary><p>The app is not signed with a paid certificate, so Windows does not know the publisher yet. Each update is signed with Lodestar's own key and checked before it is installed.</p></details>
+<section class="close">
+  <div class="words">
+    <img src="art/emblem.webp" alt="" width="256" height="256">
+    <h2 class="title"><span class="cap">G</span>et some free time back.</h2>
+    <a class="button" href="https://github.com/ImCrowns/lodestar-releases/releases/latest">Download for Windows</a>
   </div>
+  <div class="sunset"><svg class="edge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#5c3e70" d="M0 0H1440V62C1180 148 960 40 700 70S260 144 0 66Z"/><path fill="#e2862c" d="M0 0H1440V50C1180 136 960 28 700 58S260 132 0 54Z"/><path fill="#ffcf83" d="M0 0H1440V38C1180 124 960 16 700 46S260 120 0 42Z"/><path fill="#14172a" d="M0 0H1440V26C1180 112 960 4 700 34S260 108 0 30Z"/></svg><img src="art/sunset.webp" alt="AFK Journey heroes crossing a bridge at sunset" width="1920" height="610" loading="lazy"></div>
 </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <p>Lodestar is a hobby project. It is not made or approved by the makers of AFK Journey. Automation may be against the game's terms of service, so use it at your own risk.</p>
-    <p><a href="https://github.com/ImCrowns/lodestar-releases">Lodestar on GitHub</a></p>
-  </div>
+  <p>Lodestar is a hobby project. It is not made or approved by the makers of AFK Journey. Automation may be against the game's terms of service, so use it at your own risk. AFK Journey art, music and game footage belong to their owners.</p>
+  <p><a href="https://github.com/ImCrowns/lodestar-releases">Lodestar on GitHub</a></p>
 </footer>
 </body>
 </html>
