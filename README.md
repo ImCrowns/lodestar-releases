@@ -63,4 +63,4 @@ Lodestar looks at the game window and presses buttons like a person. It does not
 
 ## Disclaimer
 
-Lodestar is a hobby project. It is not made or approved by the makers of AFK Journey. Automation may be against the game's terms of service, so use it at your own risk.
+Lodestar is a hobby project. It is not made or approved by the makers of AFK Journey. Lodestar is against AFK Journey's terms of service. Your account can be suspended or closed.
